@@ -11,3 +11,13 @@
 {"log":{"version":"1.2","creator":{"name":"BrowserMob Proxy","version":"2.1.4"...
 # curl -X DELETE localhost:8080/proxy/8081
 ```
+## linking with browser node using `--link`
+```
+docker run -d -p 4444:4444 --name selenium-hub selenium/hub
+docker run -d -p 8080:8080 --name browsermob-proxy raul72/browsermob-proxy
+docker run -d -P --link selenium-hub:hub --link browsermob-proxy:proxy selenium/node-chrome
+docker run -d -P --link selenium-hub:hub --link browsermob-proxy:proxy selenium/node-firefox
+````
+This way you'll expose proxy API (8080) to host machine but not the proxies.
+
+When you create a proxy instance over the API then browser should use either `browsermob-proxy` or `proxy` as hostname (`"--proxy-server=proxy:8081"`)
