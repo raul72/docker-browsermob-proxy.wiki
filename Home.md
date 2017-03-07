@@ -15,8 +15,8 @@
 ```
 docker run -d -p 127.0.0.1:4444:4444 --name selenium-hub selenium/hub
 docker run -d -p 127.0.0.1:8080:8080 --name browsermob-proxy raul72/browsermob-proxy
-docker run -d -P --link selenium-hub:hub --link browsermob-proxy:proxy --name chrome-001 selenium/node-chrome
-docker run -d -P --link selenium-hub:hub --link browsermob-proxy:proxy --name firefox-001 selenium/node-firefox
+docker run -d --link selenium-hub:hub --link browsermob-proxy:proxy --name chrome-001 selenium/node-chrome
+docker run -d --link selenium-hub:hub --link browsermob-proxy:proxy --name firefox-001 selenium/node-firefox
 ````
 This way you'll expose proxy API (8080) to host machine but not the proxies.
 
