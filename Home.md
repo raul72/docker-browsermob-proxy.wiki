@@ -21,3 +21,6 @@ docker run -d --link selenium-hub:hub --link browsermob-proxy:proxy --name firef
 This way you'll expose proxy API (8080) to host machine but not the proxies.
 
 When you create a proxy instance over the API then browser should use either `browsermob-proxy` or `proxy` as hostname (`"--proxy-server=proxy:8081"`)
+
+## linking with browser node using `docker-compose`
+See selenium manual: https://github.com/SeleniumHQ/docker-selenium#via-docker-compose
