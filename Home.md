@@ -23,4 +23,32 @@ This way you'll expose proxy API (8080) to host machine but not the proxies.
 When you create a proxy instance over the API then browser should use either `browsermob-proxy` or `proxy` as hostname (`"--proxy-server=proxy:8081"`)
 
 ## linking with browser node using `docker-compose`
-See selenium manual: https://github.com/SeleniumHQ/docker-selenium#via-docker-compose
+See selenium manual: https://github.com/SeleniumHQ/docker-selenium#dev-and-beta-on-the-grid
+
+```yaml
+version: "3.7"
+
+services:
+   proxy:
+     image: raul72/browsermob-proxy
+     ports:
+       - 8080:8080
+       - 8081-8581:8081-8581
+
+   selenium-hub:
+     image: selenium/hub
+     ports:
+       - "4442:4442"
+       - "4443:4443"
+       - "4444:4444"
+
+   chrome:
+     image: selenium/node-chrome
+     shm_size: 2gb
+     depends_on:
+       - selenium-hub
+     environment:
+       - SE_EVENT_BUS_HOST=selenium-hub
+       - SE_EVENT_BUS_PUBLISH_PORT=4442
+       - SE_EVENT_BUS_SUBSCRIBE_PORT=4443
+```
